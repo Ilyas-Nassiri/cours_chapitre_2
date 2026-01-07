@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Windows 10 - Slides</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: white;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: slideIn 0.5s ease;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #ffd700;
+            text-align: center;
+        }
+
+        .slide h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            margin-top: 30px;
+            color: #ffd700;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .slide ul li {
+            padding-left: 40px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .slide ul li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+            font-size: 1.5em;
+        }
+
+        .content-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            max-width: 1200px;
+            margin: 20px auto;
+            overflow-y: auto;
+            max-height: 70vh;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: white;
+            color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+        }
+
+        .highlight {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            border-left: 4px solid #ffd700;
+        }
+
+        .table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+
+        .table th, .table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .table th {
+            background: rgba(255,215,0,0.2);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">30</span>
+        </div>
+
+        <!-- Slide 1: Page de titre -->
+        <div class="slide active">
+            <h1>📚 Chapitre 2</h1>
+            <h2>Manipuler les fonctions avancées d'un système d'exploitation Windows 10</h2>
+            <p style="margin-top: 50px; font-size: 1.5em;">Culture et Techniques Avancées du Numérique</p>
+        </div>
+
+        <!-- Slide 2: Objectifs -->
+        <div class="slide">
+            <h2>🎯 Objectifs du chapitre</h2>
+            <div class="content-box">
+                <ul>
+                    <li>Maîtriser le panneau de configuration Windows 10</li>
+                    <li>Gérer efficacement les fichiers et dossiers</li>
+                    <li>Utiliser les raccourcis clavier pour gagner en productivité</li>
+                    <li>Comprendre les unités de mesure informatiques</li>
+                    <li>Découvrir les commandes DOS de base</li>
+                    <li>Gérer le stockage numérique et les métadonnées</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Le Bureau Windows -->
+        <div class="slide">
+            <h2>🖥️ Le Bureau Windows 10</h2>
+            <div class="content-box">
+                <p><span class="highlight">Le bureau Windows</span> est votre espace de travail principal :</p>
+                <ul>
+                    <li><strong>Icônes :</strong> Raccourcis vers applications et fichiers</li>
+                    <li><strong>Barre des tâches :</strong> Accès rapide et notifications</li>
+                    <li><strong>Menu Démarrer :</strong> Point central d'accès</li>
+                    <li><strong>Zone de recherche :</strong> Recherche rapide</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 4: Panneau de configuration -->
+        <div class="slide">
+            <h2>⚙️ Le Panneau de Configuration</h2>
+            <div class="content-box">
+                <h3>Accès :</h3>
+                <p>Rechercher "Panneau de configuration" dans la barre de recherche</p>
+                <h3>Principales rubriques :</h3>
+                <ul>
+                    <li><strong>Système et sécurité :</strong> Antivirus, pare-feu, sauvegardes</li>
+                    <li><strong>Matériel et audio :</strong> Périphériques, sons, alimentation</li>
+                    <li><strong>Programmes :</strong> Installer/désinstaller des logiciels</li>
+                    <li><strong>Comptes d'utilisateurs :</strong> Gestion des sessions</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 5: Fichiers vs Dossiers -->
+        <div class="slide">
+            <h2>📁 Fichiers et Dossiers</h2>
+            <div class="content-box">
+                <div class="grid-2">
+                    <div>
+                        <h3>📄 Fichier</h3>
+                        <p>Un ensemble de données considérées comme une unité</p>
+                        <p><strong>Exemple :</strong> Document.docx, photo.jpg, musique.mp3</p>
+                    </div>
+                    <div>
+                        <h3>📁 Dossier</h3>
+                        <p>Un classeur qui contient des fichiers et d'autres dossiers</p>
+                        <p><strong>Exemple :</strong> Documents, Images, Téléchargements</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Extensions de fichiers -->
+        <div class="slide">
+            <h2>📝 Extensions de Fichiers</h2>
+            <div class="content-box">
+                <p>L'extension indique le type de fichier et l'application à utiliser</p>
+                <table class="table">
+                    <tr>
+                        <th>Extension</th>
+                        <th>Type</th>
+                        <th>Application</th>
+                    </tr>
+                    <tr>
+                        <td>.docx</td>
+                        <td>Document texte</td>
+                        <td>Microsoft Word</td>
+                    </tr>
+                    <tr>
+                        <td>.xlsx</td>
+                        <td>Tableur</td>
+                        <td>Microsoft Excel</td>
+                    </tr>
+                    <tr>
+                        <td>.pdf</td>
+                        <td>Document portable</td>
+                        <td>Adobe Reader</td>
+                    </tr>
+                    <tr>
+                        <td>.jpg / .png</td>
+                        <td>Image</td>
+                        <td>Visionneuse photos</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 7: L'Explorateur de fichiers -->
+        <div class="slide">
+            <h2>🗂️ L'Explorateur de Fichiers</h2>
+            <div class="content-box">
+                <p>Application pour <span class="highlight">gérer, organiser et explorer</span> vos fichiers</p>
+                <h3>Accès rapide :</h3>
+                <div class="code-block">Raccourci : Windows + E</div>
+                <h3>Fonctionnalités principales :</h3>
+                <ul>
+                    <li>Navigation dans les dossiers et disques</li>
+                    <li>Copier, déplacer, supprimer des fichiers</li>
+                    <li>Recherche de fichiers</li>
+                    <li>Affichage des propriétés</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 8: Opérations sur les fichiers -->
+        <div class="slide">
+            <h2>✂️ Opérations sur les Fichiers</h2>
+            <div class="content-box">
+                <div class="grid-2">
+                    <div>
+                        <h3>Copier</h3>
+                        <div class="code-block">Ctrl + C</div>
+                    </div>
+                    <div>
+                        <h3>Coller</h3>
+                        <div class="code-block">Ctrl + V</div>
+                    </div>
+                    <div>
+                        <h3>Couper</h3>
+                        <div class="code-block">Ctrl + X</div>
+                    </div>
+                    <div>
+                        <h3>Supprimer</h3>
+                        <div class="code-block">Suppr</div>
+                    </div>
+                </div>
+                <p style="margin-top: 30px;"><strong>⚠️ Suppression définitive :</strong></p>
+                <div class="code-block">Maj + Suppr</div>
+            </div>
+        </div>
+
+        <!-- Slide 9: La Corbeille -->
+        <div class="slide">
+            <h2>🗑️ La Corbeille</h2>
+            <div class="content-box">
+                <p>Espace temporaire pour les fichiers supprimés</p>
+                <h3>Fonctionnalités :</h3>
+                <ul>
+                    <li><strong>Restaurer :</strong> Récupérer un fichier supprimé</li>
+                    <li><strong>Vider :</strong> Supprimer définitivement</li>
+                    <li><strong>Restaurer tous :</strong> Récupérer tous les fichiers</li>
+                </ul>
+                <p style="margin-top: 20px;">💡 <strong>Astuce :</strong> Les fichiers restent dans la corbeille jusqu'à ce qu'elle soit vidée</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Chemin d'accès -->
+        <div class="slide">
+            <h2>🛣️ Chemin d'Accès</h2>
+            <div class="content-box">
+                <p>Une chaîne de caractères décrivant la <span class="highlight">position d'un fichier</span> dans le système</p>
+                <h3>Exemple de chemin :</h3>
+                <div class="code-block">C:\Users\NomUtilisateur\Documents\Rapport.docx</div>
+                <ul style="margin-top: 30px;">
+                    <li><strong>C:\</strong> = Disque dur principal</li>
+                    <li><strong>Users\</strong> = Dossier utilisateurs</li>
+                    <li><strong>NomUtilisateur\</strong> = Votre dossier</li>
+                    <li><strong>Documents\</strong> = Sous-dossier</li>
+                    <li><strong>Rapport.docx</strong> = Fichier</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 11: Compression de fichiers -->
+        <div class="slide">
+            <h2>🗜️ Compression de Fichiers (ZIP)</h2>
+            <div class="content-box">
+                <h3>Pourquoi compresser ?</h3>
+                <ul>
+                    <li>Réduire la taille du fichier</li>
+                    <li>Faciliter le transfert par email</li>
+                    <li>Regrouper plusieurs fichiers en un seul</li>
+                    <li>Économiser de l'espace disque</li>
+                </ul>
+                <h3 style="margin-top: 30px;">Comment compresser ?</h3>
+                <p>Clic droit → Envoyer vers → Dossier compressé</p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Raccourcis -->
+        <div class="slide">
+            <h2>🔗 Les Raccourcis Windows</h2>
+            <div class="content-box">
+                <p>Un <span class="highlight">lien</span> vers un fichier ou application pour un accès rapide</p>
+                <h3>Création :</h3>
+                <p>Clic droit → Envoyer vers → Bureau (créer un raccourci)</p>
+                <h3>Avantages :</h3>
+                <ul>
+                    <li>Accès rapide depuis le bureau</li>
+                    <li>Ne duplique pas le fichier original</li>
+                    <li>Peut être supprimé sans affecter l'original</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 13: Métadonnées -->
+        <div class="slide">
+            <h2>🏷️ Les Métadonnées</h2>
+            <div class="content-box">
+                <p>Informations décrivant un fichier</p>
+                <h3>Exemples de métadonnées :</h3>
+                <ul>
+                    <li><strong>Auteur</strong> du document</li>
+                    <li><strong>Date de création</strong> et modification</li>
+                    <li><strong>Taille</strong> du fichier</li>
+                    <li><strong>Titre, sujet, mots-clés</strong></li>
+                    <li><strong>Type de fichier</strong></li>
+                </ul>
+                <p style="margin-top: 20px;">Accès : Clic droit → Propriétés → Détails</p>
+            </div>
+        </div>
+
+        <!-- Slide 14: Raccourcis clavier essentiels -->
+        <div class="slide">
+            <h2>⌨️ Raccourcis Clavier Essentiels</h2>
+            <div class="content-box">
+                <div class="grid-2">
+                    <div>
+                        <div class="code-block">Ctrl + C = Copier</div>
+                        <div class="code-block">Ctrl + V = Coller</div>
+                        <div class="code-block">Ctrl + X = Couper</div>
+                        <div class="code-block">Ctrl + Z = Annuler</div>
+                    </div>
+                    <div>
+                        <div class="code-block">Ctrl + A = Tout sélectionner</div>
+                        <div class="code-block">Ctrl + S = Enregistrer</div>
+                        <div class="code-block">Ctrl + P = Imprimer</div>
+                        <div class="code-block">F5 = Actualiser</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Raccourcis Windows -->
+        <div class="slide">
+            <h2>🪟 Raccourcis Windows Spécifiques</h2>
+            <div class="content-box">
+                <table class="table">
+                    <tr>
+                        <th>Raccourci</th>
+                        <th>Action</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Windows + E</strong></td>
+                        <td>Ouvrir l'Explorateur de fichiers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Windows + D</strong></td>
+                        <td>Afficher le bureau</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Windows + L</strong></td>
+                        <td>Verrouiller l'ordinateur</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ctrl + Alt + Suppr</strong></td>
+                        <td>Gestionnaire des tâches</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Alt + F4</strong></td>
+                        <td>Fermer la fenêtre active</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 16: Unités de mesure -->
+        <div class="slide">
+            <h2>📊 Unités de Mesure Informatiques</h2>
+            <div class="content-box">
+                <table class="table">
+                    <tr>
+                        <th>Unité</th>
+                        <th>Abréviation</th>
+                        <th>Équivalent</th>
+                    </tr>
+                    <tr>
+                        <td>Bit</td>
+                        <td>b</td>
+                        <td>Plus petite unité (0 ou 1)</td>
+                    </tr>
+                    <tr>
+                        <td>Octet</td>
+                        <td>o</td>
+                        <td>8 bits</td>
+                    </tr>
+                    <tr>
+                        <td>Kilooctet</td>
+                        <td>Ko</td>
+                        <td>1024 octets</td>
+                    </tr>
+                    <tr>
+                        <td>Mégaoctet</td>
+                        <td>Mo</td>
+                        <td>1024 Ko</td>
+                    </tr>
+                    <tr>
+                        <td>Gigaoctet</td>
+                        <td>Go</td>
+                        <td>1024 Mo</td>
+                    </tr>
+                    <tr>
+                        <td>Téraoctet</td>
+                        <td>To</td>
+                        <td>1024 Go</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 17: Stockage physique -->
+        <div class="slide">
+            <h2>💾 Supports de Stockage Physique</h2>
+            <div class="content-box">
+                <ul>
+                    <li><strong>Disque dur (HDD) :</strong> Stockage mécanique, grande capacité</li>
+                    <li><strong>SSD :</strong> Plus rapide, silencieux, résistant aux chocs</li>
+                    <li><strong>Clé USB :</strong> Portable, pratique pour les transferts</li>
+                    <li><strong>Carte mémoire :</strong> Pour appareils photo, smartphones</li>
+                    <li><strong>DVD/CD :</strong> Moins utilisés aujourd'hui</li>
+                    <li><strong>Disque dur externe :</strong> Sauvegarde et archivage</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 18: Stockage Cloud -->
+        <div class="slide">
+            <h2>☁️ Stockage en Ligne (Cloud)</h2>
+            <div class="content-box">
+                <h3>Avantages :</h3>
+                <ul>
+                    <li>Accessible partout avec Internet</li>
+                    <li>Partage facile avec d'autres utilisateurs</li>
+                    <li>Sauvegarde automatique</li>
+                    <li>Capacité extensible</li>
+                    <li>Sécurité renforcée</li>
+                </ul>
+                <h3 style="margin-top: 30px;">Services populaires :</h3>
+                <p>Google Drive, OneDrive, Dropbox, iCloud</p>
+            </div>
+        </div>
+
+        <!-- Slide 19: Archivage électronique -->
+        <div class="slide">
+            <h2>📦 Archivage Électronique</h2>
+            <div class="content-box">
+                <p>Conservation numérique de documents avec garantie de :</p>
+                <ul>
+                    <li><strong>Intégrité :</strong> Aucune altération des données</li>
+                    <li><strong>Traçabilité :</strong> Origine et historique identifiables</li>
+                    <li><strong>Pérennité :</strong> Conservation sur le long terme</li>
+                    <li><strong>Accessibilité :</strong> Recherche et consultation faciles</li>
+                    <li><strong>Confidentialité :</strong> Accès sécurisé et contrôlé</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 20: Introduction DOS -->
+        <div class="slide">
+            <h2>💻 Introduction au DOS</h2>
+            <div class="content-box">
+                <p><span class="highlight">DOS (Disk Operating System)</span> : Système d'exploitation en ligne de commande</p>
+                <h3>Accès :</h3>
+                <p>Rechercher "CMD" ou "Invite de commandes"</p>
+                <h3>Pourquoi apprendre DOS ?</h3>
+                <ul>
+                    <li>Automatisation de tâches</li>
+                    <li>Diagnostic et réparation</li>
+                    <li>Gestion avancée des fichiers</li>
+                    <li>Base pour comprendre les systèmes</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 21: Commandes DOS - Navigation -->
+        <div class="slide">
+            <h2>🧭 Commandes DOS - Navigation</h2>
+            <div class="content-box">
+                <table class="table">
+                    <tr>
+                        <th>Commande</th>
+                        <th>Action</th>
+                        <th>Exemple</th>
+                    </tr>
+                    <tr>
+                        <td><strong>DIR</strong></td>
+                        <td>Lister le contenu</td>
+                        <td>dir</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CD</strong></td>
+                        <td>Changer de répertoire</td>
+                        <td>cd Documents</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CD \</strong></td>
+                        <td>Aller à la racine</td>
+                        <td>cd \</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CD ..</strong></td>
+                        <td>Remonter d'un niveau</td>
+                        <td>cd ..</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 22: Commandes DOS - Gestion fichiers -->
+        <div class="slide">
+            <h2>📝 Commandes DOS - Gestion Fichiers</h2>
+            <div class="content-box">
+                <table class="table">
+                    <tr>
+                        <th>Commande</th>
+                        <th>Action</th>
+                        <th>Exemple</th>
+                    </tr>
+                    <tr>
+                        <td><strong>MKDIR</strong></td>
+                        <td>Créer un dossier</td>
+                        <td>mkdir Nouveau</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RMDIR</strong></td>
+                        <td>Supprimer un dossier</td>
+                        <td>rmdir Ancien</td>
+                    </tr>
+                    <tr>
+                        <td><strong>COPY</strong></td>
+                        <td>Copier un fichier</td>
+                        <td>copy fichier.txt C:\</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DEL</strong></td>
+                        <td>Supprimer un fichier</td>
+                        <td>del fichier.txt</td>
+                    </tr>
+                    <tr>
+                        <td><strong>REN</strong></td>
+                        <td>Renommer</td>
+                        <td>ren ancien.txt nouveau.txt</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 23: Commandes DOS - Utilitaires -->
+        <div class="slide">
+            <h2>🔧 Commandes DOS - Utilitaires</h2>
+            <div class="content-box">
+                <table class="table">
+                    <tr>
+                        <th>Commande</th>
+                        <th>Action</th>
+                    </tr>
+                    <tr>
+                        <td><strong>CLS</strong></td>
+                        <td>Effacer l'écran</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EXIT</strong></td>
+                        <td>Fermer l'invite de commandes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HELP</strong></td>
+                        <td>Afficher l'aide</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MOVE</strong></td>
+                        <td>Déplacer un fichier</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 24: Paramètres système -->
+        <div class="slide">
+            <h2>⚙️ Paramètres Système Windows 10</h2>
+            <div class="content-box">
+                <p>Menu moderne remplaçant le panneau de configuration</p>
+                <h3>Accès :</h3>
+                <div class="code-block">Windows + I</div>
+                <h3>Catégories principales :</h3>
+                <div class="grid-2">
+                    <ul>
+                        <li>Système</li>
+                        <li>Périphériques</li>
+                        <li>Réseau et Internet</li>
+                        <li>Personnalisation</li>
+                    </ul>
+                    <ul>
+                        <li>Comptes</li>
+                        <li>Heure et langue</li>
+                        <li>Confidentialité</li>
+                        <li>Mise à jour et sécurité</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 25: Sécurité Windows -->
+        <div class="slide">
+            <h2>🔒 Sécurité Windows 10</h2>
+            <div class="content-box">
+                <h3>Windows Defender :</h3>
+                <ul>
+                    <li>Protection antivirus intégrée</li>
+                    <li>Analyse en temps réel</li>
+                    <li>Protection contre les menaces</li>
+                    <li>Pare-feu Windows</li>
+                </ul>
+                <h3 style="margin-top: 30px;">Bonnes pratiques :</h3>
+                <ul>
+                    <li>Mises à jour régulières</li>
+                    <li>Mot de passe fort</li>
+                    <li>Sauvegarde des données</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 26: Gestionnaire des tâches -->
+        <div class="slide">
+            <h2>📊 Gestionnaire des Tâches</h2>
+            <div class="content-box">
+                <h3>Accès :</h3>
+                <div class="code-block">Ctrl + Alt + Suppr → Gestionnaire des tâches</div>
+                <h3>Fonctionnalités :</h3>
+                <ul>
+                    <li><strong>Processus :</strong> Applications en cours d'exécution</li>
+                    <li><strong>Performances :</strong> CPU, mémoire, disque</li>
+                    <li><strong>Démarrage :</strong> Programmes au démarrage</li>
+                    <li><strong>Services :</strong> Services système Windows</li>
+                </ul>
+                <p style="margin-top: 20px;">💡 Utile pour fermer les applications qui ne répondent pas</p>
+            </div>
+        </div>
+
+        <!-- Slide 27: Personnalisation Windows -->
+        <div class="slide">
+            <h2>🎨 Personnalisation de Windows 10</h2>
+            <div class="content-box">
+                <p>Clic droit sur le Bureau → Personnaliser</p>
+                <h3>Options disponibles :</h3>
+                <ul>
+                    <li><strong>Arrière-plan :</strong> Changer le fond d'écran</li>
+                    <li><strong>Couleurs :</strong> Thème clair/sombre</li>
+                    <li><strong>Écran de verrouillage :</strong> Image de verrouillage</li>
+                    <li><strong>Thèmes :</strong> Ensembles de personnalisation</li>
+                    <li><strong>Polices :</strong> Installer de nouvelles polices</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 28: Résolution des problèmes -->
+        <div class="slide">
+            <h2>🔧 Résolution des Problèmes</h2>
+            <div class="content-box">
+                <h3>Outils intégrés :</h3>
+                <ul>
+                    <li><strong>Utilitaires de résolution :</strong> Paramètres → Mise à jour et sécurité → Résolution des problèmes</li>
+                    <li><strong>Restauration système :</strong> Revenir à un point antérieur</li>
+                    <li><strong>Mode sans échec :</strong> Démarrage avec fonctions minimales</li>
+                    <li><strong>Vérificateur de fichiers système (SFC) :</strong> Réparer les fichiers corrompus</li>
+                </ul>
+                <div class="code-block">sfc /scannow</div>
+            </div>
+        </div>
+
+        <!-- Slide 29: Astuces et Productivité -->
+        <div class="slide">
+            <h2>💡 Astuces de Productivité</h2>
+            <div class="content-box">
+                <h3>Bureaux virtuels :</h3>
+                <div class="code-block">Windows + Tab → Nouveau bureau</div>
+                <h3>Capture d'écran :</h3>
+                <div class="code-block">Windows + Maj + S</div>
+                <h3>Assistant vocal Cortana :</h3>
+                <p>Recherche vocale et commandes</p>
+                <h3>Mode tablette :</h3>
+                <p>Interface tactile pour les appareils 2-en-1</p>
+            </div>
+        </div>
+
+        <!-- Slide 30: Conclusion -->
+        <div class="slide">
+            <h2>✅ Résumé du Chapitre</h2>
+            <div class="content-box">
+                <h3>Ce que vous avez appris :</h3>
+                <ul>
+                    <li>✓ Maîtriser le panneau de configuration et les paramètres</li>
+                    <li>✓ Gérer efficacement fichiers et dossiers</li>
+                    <li>✓ Utiliser les raccourcis clavier essentiels</li>
+                    <li>✓ Comprendre les unités de mesure</li>
+                    <li>✓ Manipuler les commandes DOS de base</li>
+                    <li>✓ Gérer le stockage et les métadonnées</li>
+                </ul>
+                <p style="margin-top: 40px; text-align: center; font-size: 1.5em; color: #ffd700;">
+                    👏 Bravo ! Vous êtes maintenant prêts pour les fonctions avancées de Windows 10
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◄ Précédent</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Suivant ►</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+            
+            document.getElementById('currentSlide').textContent = index + 1;
+            
+            // Gérer les boutons de navigation
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+        }
+        
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex < 0) currentSlideIndex = 0;
+            if (currentSlideIndex >= totalSlides) currentSlideIndex = totalSlides - 1;
+            showSlide(currentSlideIndex);
+        }
+        
+        // Navigation clavier
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlideIndex < totalSlides - 1) {
+                    changeSlide(1);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlideIndex > 0) {
+                    changeSlide(-1);
+                }
+            } else if (e.key === 'Home') {
+                currentSlideIndex = 0;
+                showSlide(currentSlideIndex);
+            } else if (e.key === 'End') {
+                currentSlideIndex = totalSlides - 1;
+                showSlide(currentSlideIndex);
+            }
+        });
+        
+        // Initialisation
+        showSlide(currentSlideIndex);
+    </script>
+</body>
+</html>
+
+
+
+
